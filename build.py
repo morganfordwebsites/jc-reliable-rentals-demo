@@ -1009,7 +1009,7 @@ def about_body():
     </div>
     <div class="reveal">
       <img src="assets/img/explorer.jpg" alt="JC Reliable Rentals vehicle" style="border-radius:20px;border:1px solid var(--line)">
-      <div class="features" style="grid-template-columns:1fr 1fr;margin-top:16px">
+      <div class="features features--2" style="margin-top:16px">
         <div class="feature"><div class="feature__icon">{IC['star']}</div><h4>{B['rating']} rating</h4><p>{B['reviews']}+ Google reviews</p></div>
         <div class="feature"><div class="feature__icon">{IC['car']}</div><h4>18 vehicles</h4><p>Six categories, one lot</p></div>
         <div class="feature"><div class="feature__icon">{IC['pin']}</div><h4>2 locations</h4><p>Maple Heights &amp; Akron</p></div>
@@ -1022,7 +1022,7 @@ def about_body():
     values = f"""<section class="section section--panel">
   <div class="container">
     {section_head("How we work", "Three things we do not compromise on", "")}
-    <div class="features" style="grid-template-columns:repeat(3,1fr)">
+    <div class="features features--3">
       <div class="feature reveal"><div class="feature__icon">{IC['shield']}</div><h4>Straight pricing</h4><p>The rate you are quoted is the rate you pay. No booking fee invented at the counter, no cleaning charge for a normal week of use.</p></div>
       <div class="feature reveal"><div class="feature__icon">{IC['wrench']}</div><h4>Clean, serviced cars</h4><p>Every car is inspected between rentals and serviced on schedule. If something fails, we swap you into another car rather than leave you waiting.</p></div>
       <div class="feature reveal"><div class="feature__icon">{IC['headset']}</div><h4>Answered phones</h4><p>One number, answered by the people who own the cars. No call centre, no hold music, no script.</p></div>
@@ -1042,7 +1042,7 @@ def about_body():
         <a class="btn btn--ghost" href="{B['ig']}" target="_blank" rel="noopener">{IC['ig']} @jcreliablerentals</a>
       </div>
     </div>
-    <div class="social-grid" style="grid-template-columns:1fr">
+    <div class="social-grid social-grid--1">
       <a class="social-card reveal" href="{B['ig']}" target="_blank" rel="noopener"><span class="social-card__icon">{IC['ig']}</span><div><b>@jcreliablerentals</b><span>Official page · fleet drops &amp; offers</span></div></a>
       <a class="social-card reveal" href="{B['ig2']}" target="_blank" rel="noopener"><span class="social-card__icon">{IC['ig']}</span><div><b>@stay_true365</b><span>Owner's page · behind the lot</span></div></a>
       <a class="social-card reveal" href="{B['tiktok']}" target="_blank" rel="noopener"><span class="social-card__icon">{IC['tiktok']}</span><div><b>@stay_true365 on TikTok</b><span>Walkarounds &amp; customer handovers</span></div></a>
@@ -1105,7 +1105,7 @@ def contact_body():
 
     cards = f"""<section class="section section--tight">
   <div class="container">
-    <div class="seo-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="seo-grid seo-grid--3">
       <a class="seo-card reveal" href="tel:{B['phone_raw']}"><div class="feature__icon">{IC['phone']}</div><h3>{B['phone']}</h3><p>Call or text. Fastest way to book, and the number that answers seven days a week.</p></a>
       <a class="seo-card reveal" href="tel:{B['lot_phone_raw']}"><div class="feature__icon">{IC['phone']}</div><h3>{B['lot_phone']}</h3><p>The Maple Heights lot line, for pickup questions and returns.</p></a>
       <a class="seo-card reveal" href="{B['maps']}" target="_blank" rel="noopener"><div class="feature__icon">{IC['pin']}</div><h3>15901 Broadway Ave</h3><p>Maple Heights, OH 44137. Open Mon–Fri 8–7, Sat 9–1, Sunday by appointment.</p></a>
