@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Static build for the JC Reliable Rentals site (mkrentacar-style layout, her credentials)."""
-import os, html, json, datetime
+import os, html, json, datetime, re, hashlib
+
+ASSET_V = hashlib.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets/css/style.css"), "rb").read()).hexdigest()[:8]
 
 OUT = os.path.dirname(os.path.abspath(__file__))
 
@@ -235,7 +237,7 @@ def head(title, desc, page):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/style.css?v={ASSET_V}">
 </head>
 <body data-page="{page}">
 """
@@ -444,9 +446,13 @@ def modal():
 
 
 def shell(page, title, desc, body, active=None):
-    return (head(title, desc, page) + topbar() + header(active or page) + body
-            + footer() + floating() + modal()
-            + '<script src="assets/js/main.js"></script>\n</body>\n</html>\n')
+    out = (head(title, desc, page) + topbar() + header(active or page) + body
+           + footer() + floating() + modal()
+           + '<script src="assets/js/main.js?v={ASSET_V}"></script>\n</body>\n</html>\n')
+    out = out.replace("{ASSET_V}", ASSET_V)
+    # every inline icon carries its own width/height so it can never render at 300x150
+    out = re.sub(r'<svg\b(?![^>]*?\swidth=")', '<svg width="18" height="18"', out)
+    return out
 
 
 def car_card(car, reveal=True):
